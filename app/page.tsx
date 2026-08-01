@@ -260,6 +260,14 @@ export default function Home() {
             <article><span>04</span><b>中英文有主次</b><p>中文是主要传播语言；英文用于术语、章节和核心结论的辅助翻译。</p></article>
           </div>
           <div className="deliverables"><b>下一阶段可展开</b><span>动态LOGO</span><span>片头/片尾</span><span>章节页</span><span>7类Concept Card</span><span>横竖字幕包</span><span>封面母版</span></div>
+          <div className="expansion-roadmap">
+            <article><span>01</span><div><b>动态LOGO</b><p>四层能量依次汇聚，顶部形成聚焦点；输出透明背景横竖版。</p></div><small>2—3 SEC</small></article>
+            <article><span>02</span><div><b>片头 / 片尾</b><p>问题快速入场，片尾统一观点回收、账号署名与下一期引导。</p></div><small>3—5 SEC</small></article>
+            <article><span>03</span><div><b>章节页</b><p>真实问题、徐老师的判断、科学机制、职场案例、行动建议。</p></div><small>6 TYPES</small></article>
+            <article><span>04</span><div><b>7类 Concept Card</b><p>定义、机制、对比、误区、证据、职场案例和行动建议。</p></div><small>7 TYPES</small></article>
+            <article><span>05</span><div><b>横竖字幕包</b><p>常规双语、概念强调、人物观点、数据与证据来源五类模板。</p></div><small>16:9 · 9:16</small></article>
+            <article><span>06</span><div><b>封面母版</b><p>横版、竖版与方形三种比例，共用栏目、标题和人物安全区。</p></div><small>3 RATIOS</small></article>
+          </div>
         </section>
         <footer><BrandMark compact /><span>精力管理徐老师 · BRAND WORKBENCH</span><small>V1.0 / 2026</small></footer>
       </div>
