@@ -1,16 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navItems = [
   ["overview", "00", "总览"],
-  ["foundation", "01", "基础信息"],
+  ["foundation", "01", "LOGO系统"],
   ["visual", "02", "色彩与字体"],
   ["screen", "03", "画面与字幕"],
   ["motion", "04", "概念动效"],
   ["profile", "05", "徐老师介绍"],
   ["content", "06", "栏目与封面"],
-  ["rules", "07", "制作规范"],
+  ["intro", "07", "片头片尾"],
+  ["rules", "08", "制作规范"],
 ] as const;
 
 const dimensions = [
@@ -66,6 +67,9 @@ export default function Home() {
   const [active, setActive] = useState("overview");
   const [subtitleMode, setSubtitleMode] = useState<"standard" | "concept" | "quote">("standard");
   const [motionKey, setMotionKey] = useState(0);
+  const [motionMode, setMotionMode] = useState<"dimensions" | "anxiety" | "data">("dimensions");
+  const [introKey, setIntroKey] = useState(0);
+  const introAudio = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -83,6 +87,14 @@ export default function Home() {
   }, []);
 
   const jump = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const replayMotion = (mode = motionMode) => { setMotionMode(mode); setMotionKey((key) => key + 1); };
+  const playIntro = () => {
+    setIntroKey((key) => key + 1);
+    if (introAudio.current) {
+      introAudio.current.currentTime = 0;
+      void introAudio.current.play();
+    }
+  };
 
   return (
     <main>
@@ -135,6 +147,18 @@ export default function Home() {
             <article><span>主要受众</span><h3>职场人 · 管理者 · 组织</h3><p>同时提供个人方法与管理环境的改善视角。</p></article>
             <article><span>内容公式</span><h3>问题＋判断＋机制＋案例＋行动</h3><p>每条视频只解决一个真实而具体的问题。</p></article>
           </div>
+          <div className="brand-logic">
+            <article><span>01</span><b>为什么是三角形</b><p>继承徐老师PPT中的精力金字塔。稳定的底部代表身体供能，向上的轮廓代表成长、方向与卓越表现。</p></article>
+            <article><span>02</span><b>为什么是四层</b><p>绿色体力、橙色情绪、蓝色脑力、紫色精神，对应供应、质量、能效和方向四种功能。</p></article>
+            <article><span>03</span><b>为什么向内聚合</b><p>嵌套结构不是能量减少，而是表达分散的能量经过管理，被聚焦到真正重要的目标。</p></article>
+            <article><span>04</span><b>为什么有白色光点</b><p>白点是注意力焦点，也是使命、目标和有效做功的终点；小尺寸版本会减少光晕以保持清晰。</p></article>
+          </div>
+          <div className="logo-family">
+            <article className="logo-use logo-corner"><span>视频角标</span><div className="corner-canvas"><BrandMark compact /><small>仅使用图形标</small></div><p>透明背景，放置于安全区，横屏宽度约占3%—4%。</p></article>
+            <article className="logo-use logo-avatar"><span>账号头像</span><div className="avatar-canvas"><BrandMark compact /><b>精力管理</b><strong>徐老师</strong><small>HUMAN ENERGY</small></div><p>方形头像强化中文识别，英文只保留辅助信息。</p></article>
+            <article className="logo-use logo-horizontal"><span>横版组合</span><div className="horizontal-canvas"><BrandMark /></div><p>用于片头片尾、封面署名、合作文件和主页背景。</p></article>
+            <article className="logo-use logo-mono"><span>单色版本</span><div className="mono-canvas"><BrandMark compact /><i>WHITE / NAVY / BLACK</i></div><p>适配浅色、深色、打印和小尺寸使用环境。</p></article>
+          </div>
         </section>
 
         <section id="visual" className="panel warm-panel">
@@ -158,6 +182,13 @@ export default function Home() {
               <div><span>BODY · 16/1.8</span><b>PingFang SC / 思源黑体</b></div>
               <div><span>DATA · 14/1</span><b>Inter / Tabular nums</b></div>
             </div>
+          </div>
+          <div className="color-reasons">
+            <article><i style={{ background: "#102A43" }} /><div><b>深海军蓝 · 可信</b><p>延续课程的专业底色，比纯黑更温和；适合专家出镜、研究数据和章节页面。</p></div></article>
+            <article><i style={{ background: "#F4F0E7" }} /><div><b>暖象牙白 · 人文</b><p>减少企业培训和医疗网站感，接近纸张与书籍，也更适合真人肤色。</p></div></article>
+            <article><i style={{ background: "#EF6A3A" }} /><div><b>聚焦橙 · 行动</b><p>与深蓝形成稳定互补，用于关键词、箭头和行动建议，不大面积滥用。</p></div></article>
+            <article><i style={{ background: "#D8E4E8" }} /><div><b>雾灰蓝 · 缓冲</b><p>连接深浅画面，承担图表底色、字幕卡、辅助信息与结构分隔。</p></div></article>
+            <article><i className="four-code"><em /><em /><em /><em /></i><div><b>四维编码 · 识别</b><p>绿、橙、蓝、紫只负责体力、情绪、脑力、精神的分类，不等于四个主品牌色。</p></div></article>
           </div>
         </section>
 
@@ -183,24 +214,49 @@ export default function Home() {
               <div className="safe-note"><b>字幕安全区</b><p>中文最多两行；英文约为中文字号的50%；重点词只强调1—2处。</p></div>
             </div>
           </div>
+          <div className="template-reuse">
+            <article><code>[SUB]</code><b>常规字幕</b><span>覆盖约70%口播</span><p>中文最多两行，英文为中文字号的45%—55%。</p></article>
+            <article><code>[CONCEPT]</code><b>概念强调</b><span>每期2—4次</span><p>用于定义、机制与关键判断；单卡停留3—5秒。</p></article>
+            <article><code>[RICK]</code><b>人物观点</b><span>每期1—2次</span><p>使用脱离上下文也能成立的徐老师原话，沉淀个人记忆点。</p></article>
+            <article><code>[DATA]</code><b>证据卡</b><span>有数据时使用</span><p>显示研究类型、样本、年份、相关或因果及适用边界。</p></article>
+          </div>
         </section>
 
         <section id="motion" className="panel">
-          <SectionHead no="04" kicker="MOTION & DATA" title="四维精力与数据动效" copy="动效负责解释概念，不负责制造热闹。点击重新播放，观察四维如何由底层供应逐步形成方向。" />
-          <div className="motion-layout">
-            <div className="motion-stage" key={motionKey}>
-              <div className="motion-heading"><span>HUMAN ENERGY SYSTEM</span><b>精力系统的四个维度</b></div>
-              <div className="energy-stack">
-                {dimensions.map((item, index) => <div className="energy-layer" style={{ "--layer-color": item.color, "--delay": `${index * .42}s` } as React.CSSProperties} key={item.key}><span>{item.key}</span><b>{item.cn}</b><small>{item.role} · {item.en}</small></div>)}
+          <SectionHead no="04" kicker="MOTION LAB" title="概念与数据动画实验室" copy="修正四维模型的文字对齐，并把PPT中的焦虑判断和精力测评数据转化成两个可复用的解释动画。" />
+          <div className="motion-tabs" role="tablist" aria-label="动画案例">
+            <button className={motionMode === "dimensions" ? "active" : ""} onClick={() => replayMotion("dimensions")}>四维模型</button>
+            <button className={motionMode === "anxiety" ? "active" : ""} onClick={() => replayMotion("anxiety")}>焦虑判断</button>
+            <button className={motionMode === "data" ? "active" : ""} onClick={() => replayMotion("data")}>精力数据</button>
+            <button className="motion-replay" onClick={() => replayMotion()}>重新播放 ↻</button>
+          </div>
+          <div className="motion-lab-stage" key={`${motionMode}-${motionKey}`}>
+            {motionMode === "dimensions" && <div className="dimension-scene">
+              <div className="lab-heading"><span>HUMAN ENERGY SYSTEM</span><b>精力系统的四个维度</b></div>
+              <div className="aligned-pyramid">
+                {dimensions.map((item, index) => <div className={`aligned-layer aligned-${item.key.toLowerCase()}`} style={{ "--layer-color": item.color, "--delay": `${index * .38}s` } as React.CSSProperties} key={item.key}><span>{item.key}</span><b>{item.cn}</b><small>{item.role} · {item.en}</small></div>)}
               </div>
-              <div className="focus-line"><i /><span>从供应，到方向</span></div>
-            </div>
-            <div className="data-stack">
-              <article className="metric-card"><span>精力 → 绩效</span><b className="count-up">22<sup>%</sup></b><p>可解释的绩效表现差异</p><small>课程PPT所示数据表达示例</small></article>
-              <article className="metric-card contrast"><span>高分组 vs 低分组</span><b>+35<sup>%</sup></b><p>平均绩效得分差异</p><small>正式发布前应复核原始研究</small></article>
-              <article className="growth-card"><span>成长机制</span><div><b>压力</b><i>＋</i><b>间歇</b><i>＝</i><strong>成长</strong></div><p>恢复不是停止，而是适应发生的阶段。</p></article>
-              <button className="replay" onClick={() => setMotionKey((key) => key + 1)}>重新播放动效 <span>↻</span></button>
-            </div>
+              <div className="scene-conclusion"><i />从供应，到方向</div>
+            </div>}
+            {motionMode === "anxiety" && <div className="anxiety-scene">
+              <div className="lab-heading"><span>COGNITIVE PATH</span><b>你的生活中有烦恼吗？</b></div>
+              <div className="decision-map">
+                <div className="decision root">有烦恼</div><i className="decision-line line-a" />
+                <div className="decision question">你能解决吗？</div>
+                <i className="decision-line line-b" /><i className="decision-line line-c" />
+                <div className="decision action"><small>能</small><b>去行动</b></div>
+                <div className="decision accept"><small>不能</small><b>接受边界</b></div>
+              </div>
+              <p className="anxiety-takeaway">不确定性带来焦虑，也意味着可能性、创造与选择。</p>
+            </div>}
+            {motionMode === "data" && <div className="data-scene">
+              <div className="lab-heading"><span>ENERGY ASSESSMENT · N=3655</span><b>精力测评总分分布</b></div>
+              <div className="chart-wrap">
+                <div className="chart-insight"><span>大数据洞见</span><b>高分人群往往更健康、更专注，也更有意义感。</b><p>相关关系不等于对每个个体的因果承诺。</p></div>
+                <div className="bar-chart">{[.2,2,8.9,18.7,23.7,21.6,14.2,7.3,2.6,.8].map((value,index)=><div className="bar-slot" key={index}><span>{value}%</span><i style={{ "--bar": `${value/25*100}%`, "--delay": `${index*.09}s` } as React.CSSProperties}/><small>{index+1}</small></div>)}</div>
+              </div>
+              <div className="data-source">数据来源：徐老师课程PPT所示，2020年7月至2024年12月可得数据；正式发布前复核口径。</div>
+            </div>}
           </div>
         </section>
 
@@ -251,8 +307,32 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="intro" className="panel intro-panel section-dark">
+          <SectionHead no="07" kicker="OPENING & CLOSING" title="带音效的片头示例" copy="推荐先用真实问题冷开场，再让品牌动画闪现1.5秒；点击下方按钮可同时重播画面与原创聚焦音效。" />
+          <div className="intro-layout">
+            <div className="intro-demo" key={introKey}>
+              <div className="intro-grid" />
+              <div className="intro-energy"><i /><i /><i /><i /></div>
+              <div className="intro-lock"><BrandMark /><p>ENERGY IN FOCUS</p></div>
+              <div className="intro-flash" />
+            </div>
+            <div className="intro-guide">
+              <div className="cold-open"><span>0—4 SEC · 冷开场</span><b>“为什么开了一天会，明明没做体力活，却这么累？”</b></div>
+              <div className="bumper"><span>4—5.5 SEC · 品牌闪现</span><b>四维能量聚合 → LOGO形成 → 白色焦点亮起</b></div>
+              <button onClick={playIntro}>播放带音效片头 <i>▶</i></button>
+              <audio ref={introAudio} src="/assets/energy-focus-intro.wav" preload="auto" />
+              <small>声音结构：上升气流＋双音聚焦＋高频光点。无旁白，可直接叠加在真实口播后。</small>
+            </div>
+          </div>
+          <div className="outro-plan">
+            <article><span>片尾 01</span><b>一句话总结</b><p>管理精力，不是永远保持高能量，而是在需要时调用它。</p></article>
+            <article><span>片尾 02</span><b>下一期预告</b><p>下一期：为什么多任务反而让你的效率更低？</p></article>
+            <article><span>片尾 03</span><b>品牌收束</b><p>四层能量回到LOGO，只留下三角形和白色聚焦点。</p></article>
+          </div>
+        </section>
+
         <section id="rules" className="panel rules-panel">
-          <SectionHead no="07" kicker="PRODUCTION RULES" title="把品牌系统真正用进每一期视频" copy="一套视觉只有在重复使用中才会成为品牌。以下规则同时约束脚本、画面和证据表达。" />
+          <SectionHead no="08" kicker="PRODUCTION RULES" title="把品牌系统真正用进每一期视频" copy="一套视觉只有在重复使用中才会成为品牌。以下规则同时约束脚本、画面和证据表达。" />
           <div className="rules-grid">
             <article><span>01</span><b>一条视频，只解决一个问题</b><p>现象 → 判断 → 机制 → 案例 → 员工/管理者解法 → 一句话总结。</p></article>
             <article><span>02</span><b>视觉必须承担解释任务</b><p>抽象概念进入Concept Card；真实判断回到徐老师；数据进入证据卡。</p></article>
