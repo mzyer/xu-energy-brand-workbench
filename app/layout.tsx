@@ -1,0 +1,11 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "精力管理徐老师｜品牌视觉工作台",
+  description: "Human Energy Management 品牌、视频字幕、Concept Card、栏目与封面视觉规范。",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="zh-CN"><body>{children}</body></html>;
+}
