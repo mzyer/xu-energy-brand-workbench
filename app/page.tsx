@@ -30,6 +30,25 @@ const topics = [
   ["06", "压力与成长", "压力—间歇—恢复—成长"],
 ];
 
+// EDIT FLOW COPY：只修改引号内文字，不要改字段名。
+const anxietyFlowCopy = {
+  title: "烦恼与行动的判断路径",
+  firstQuestion: "你的生活中有烦恼吗？",
+  yes: "有",
+  no: "没有",
+  secondQuestion: "你能解决这些烦恼吗？",
+  can: "能",
+  cannot: "不能",
+  conclusion: "那你……还担心什么？",
+};
+
+// EDIT COVER COPY：三类封面文字集中在这里修改。
+const coverCopy = {
+  portrait: { type: "人物观点型 · RICK XU", line1: "把精力留给", line2: "能改变的事" },
+  concept: { type: "概念隐喻型 · ENERGY", line1: "精力", line2: "不是意志力", english: "ENERGY ≠ WILLPOWER" },
+  mechanism: { type: "体力 · 恢复", line1: "休息了", line2: "为什么还没恢复？", english: "RECOVERY" },
+};
+
 function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand-lockup ${compact ? "compact" : ""}`} aria-label="精力管理徐老师品牌标志">
@@ -247,15 +266,15 @@ export default function Home() {
               <div className="scene-conclusion"><i />从供应，到方向</div>
             </div>}
             {motionMode === "anxiety" && <div className="anxiety-scene">
-              <div className="lab-heading"><span>COGNITIVE PATH</span><b>烦恼与行动的判断路径</b></div>
+              <div className="lab-heading"><span>COGNITIVE PATH</span><b>{anxietyFlowCopy.title}</b></div>
               <div className="decision-map full-flow">
-                <div className="flow-node start">你的生活中有烦恼吗？</div>
-                <div className="flow-node answer yes-one">有</div>
-                <div className="flow-node answer no-one">没有</div>
-                <div className="flow-node solve">你能解决这些烦恼吗？</div>
-                <div className="flow-node answer no-two">不能</div>
-                <div className="flow-node answer yes-two">能</div>
-                <div className="flow-node end">那你……还担心什么？</div>
+                <div className="flow-node start">{anxietyFlowCopy.firstQuestion}</div>
+                <div className="flow-node answer yes-one">{anxietyFlowCopy.yes}</div>
+                <div className="flow-node answer no-one">{anxietyFlowCopy.no}</div>
+                <div className="flow-node solve">{anxietyFlowCopy.secondQuestion}</div>
+                <div className="flow-node answer no-two">{anxietyFlowCopy.cannot}</div>
+                <div className="flow-node answer yes-two">{anxietyFlowCopy.can}</div>
+                <div className="flow-node end">{anxietyFlowCopy.conclusion}</div>
                 <i className="flow-line f1"/><i className="flow-line f2"/><i className="flow-line f3"/><i className="flow-line f4"/><i className="flow-line f5"/><i className="flow-line f6"/><i className="flow-line f7"/><i className="flow-line f8"/>
               </div>
               <div className="anxiety-notes"><p><b>确定性</b>＝死亡</p><p><b>不确定性</b>＝可能性、创造与多姿多彩；焦虑常与它相伴。</p></div>
@@ -291,30 +310,39 @@ export default function Home() {
         </section>
 
         <section id="content" className="panel section-dark content-panel">
-          <SectionHead no="06" kicker="EDITORIAL SYSTEM" title="账号栏目、标题与封面系统" copy="建立稳定栏目分类，让观众快速识别内容；封面负责提出问题，正式标题负责补足信息和搜索关键词。" />
+          <SectionHead no="06" kicker="EDITORIAL SYSTEM" title="账号栏目、标题与封面系统" copy="参考 Big Think 的杂志化知识封面逻辑：一个视觉主角、一句短标题、一个固定品牌角标；不把视频标题完整搬到封面上。" />
           <div className="topic-grid">
             {topics.map(([no, title, desc], index) => <article key={no} style={{ "--topic-color": dimensions[index % 4].color } as React.CSSProperties}><span>{no}</span><div><b>{title}</b><p>{desc}</p></div></article>)}
           </div>
-          <div className="cover-system">
-            <article className="cover-card cover-wide">
-              <img src="/assets/xu-video-frame.png" alt="横版视频封面示例" />
-              <div className="cover-overlay" />
-              <div className="cover-brand"><BrandMark compact /><span>精力管理徐老师</span></div>
-              <span className="cover-category">脑力能效 · EP.12</span>
-              <h3>开了一天会，<br/><em>为什么这么累？</em></h3>
-              <div className="cover-concept"><i /><i /><i /><b>注意力残留</b></div>
+          <div className="bigthink-cover-grid">
+            <article className="bt-cover bt-portrait">
+              <img src="/assets/xu-video-frame.png" alt="人物观点型封面示例" />
+              <div className="bt-shade"/><div className="bt-brand"><BrandMark compact/><span>精力管理徐老师</span></div>
+              <span className="bt-type">{coverCopy.portrait.type}</span>
+              <h3>{coverCopy.portrait.line1}<br/><em>{coverCopy.portrait.line2}</em></h3>
             </article>
-            <article className="cover-card cover-vertical">
-              <img src="/assets/xu-video-frame.png" alt="竖版视频封面示例" />
-              <div className="cover-overlay" />
-              <span className="cover-category">压力与成长</span>
-              <h3>休息了，<br/>为什么还没恢复？</h3>
-              <div className="vertical-footer"><BrandMark compact /><span>精力管理徐老师</span></div>
+            <article className="bt-cover bt-concept">
+              <div className="concept-rings" aria-hidden="true"><i/><i/><i/><i/></div>
+              <div className="bt-brand"><BrandMark compact/><span>精力管理徐老师</span></div>
+              <span className="bt-type">{coverCopy.concept.type}</span>
+              <h3>{coverCopy.concept.line1}<br/><em>{coverCopy.concept.line2}</em></h3>
+              <small>{coverCopy.concept.english}</small>
+            </article>
+            <article className="bt-cover bt-mechanism">
+              <img src="/assets/xu-video-frame.png" alt="机制问题型封面示例" />
+              <div className="mechanism-panel"><BrandMark compact/><span>{coverCopy.mechanism.type}</span></div>
+              <h3>{coverCopy.mechanism.line1}<br/><em>{coverCopy.mechanism.line2}</em></h3>
+              <b>{coverCopy.mechanism.english}</b>
             </article>
           </div>
+          <div className="cover-archetypes">
+            <article><span>01</span><b>人物观点型</b><p>徐老师或嘉宾占画面40%—60%，封面只放一句可独立传播的判断。</p></article>
+            <article><span>02</span><b>概念隐喻型</b><p>用四维色、环形、聚焦点或数据结构解释抽象概念，减少人物依赖。</p></article>
+            <article><span>03</span><b>机制问题型</b><p>人物与概念图并置，用“现象＋为什么”制造认知缺口，但不夸大结论。</p></article>
+          </div>
           <div className="title-lab">
-            <div><span>封面短标题</span><b>开了一天会，为什么这么累？</b><small>8—14字 · 只保留矛盾和问题</small></div>
-            <div><span>视频正式标题</span><b>会议为什么让人疲惫？注意力残留、任务切换与情绪劳动</b><small>补充机制词 · 兼顾搜索与信息完整度</small></div>
+            <div><span>封面短标题</span><b>把精力留给能改变的事</b><small>6—12字 · 一眼能读完 · 不超过两行</small></div>
+            <div><span>视频正式标题</span><b>为什么无法改变的事最消耗精力？从控制感到职场焦虑</b><small>标题补足问题、机制和搜索关键词</small></div>
             <div><span>系列标签</span><p><i>#脑力能效</i><i>#职场精力</i><i>#注意力</i><i>#管理者必看</i></p><small>1个系列标签＋2个主题标签＋1个人群标签</small></div>
           </div>
         </section>

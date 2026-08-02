@@ -5,6 +5,8 @@ import "./enhancements.css";
 import "./revisions.css";
 import "./flow-refinement.css";
 import "./flow-original.css";
+import "./cover-bigthink.css";
+import "./flow-exact-original.css";
 
 export const metadata: Metadata = {
   title: "精力管理徐老师｜品牌视觉工作台",
