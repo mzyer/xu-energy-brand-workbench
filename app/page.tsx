@@ -21,15 +21,6 @@ const dimensions = [
   { key: "S", cn: "精神", en: "Purpose", role: "方向", color: "#76589C", note: "使命与意义决定投入方向" },
 ];
 
-const topics = [
-  ["01", "精力基础", "精力是什么、如何测量、为什么值得管理"],
-  ["02", "身体供能", "饮食、血糖、运动、睡眠与恢复"],
-  ["03", "情绪质量", "认知ABC、消极偏见与情绪调节"],
-  ["04", "脑力能效", "注意力、多任务、心流与工作边界"],
-  ["05", "精神方向", "动机、使命、意义感与工作选择"],
-  ["06", "压力与成长", "压力—间歇—恢复—成长"],
-];
-
 // EDIT FLOW COPY：只修改引号内文字，不要改字段名。
 const anxietyFlowCopy = {
   title: "烦恼与行动的判断路径",
@@ -86,7 +77,7 @@ export default function Home() {
   const [active, setActive] = useState("overview");
   const [subtitleMode, setSubtitleMode] = useState<"standard" | "concept" | "quote">("standard");
   const [motionKey, setMotionKey] = useState(0);
-  const [motionMode, setMotionMode] = useState<"dimensions" | "anxiety" | "data">("dimensions");
+  const [motionMode, setMotionMode] = useState<"dimensions" | "principles" | "anxiety" | "data">("dimensions");
   const [introKey, setIntroKey] = useState(0);
   const introAudio = useRef<HTMLAudioElement>(null);
 
@@ -180,8 +171,8 @@ export default function Home() {
           <div className="logo-family">
             <article className="logo-use logo-corner"><span>视频角标 / CORNER MARK</span><div className="corner-canvas"><BrandMark compact /><small>仅使用图形标</small></div><p><b>用途：</b>长期固定在视频左上角，建立频道识别。使用透明背景，横屏宽度约占3%—4%，与画面边缘保持至少48px安全距离，透明度建议85%—92%。</p></article>
             <article className="logo-use logo-avatar"><span>账号头像 / AVATAR</span><div className="avatar-canvas"><BrandMark compact /><b>精力管理徐老师</b><small>HUMAN ENERGY MANAGEMENT</small></div><p><b>用途：</b>用于视频号、公众号、抖音、小红书等账号头像。中文名称保持一行，英文写全；缩小到40px时仍优先保证图形和中文可辨识。</p></article>
-            <article className="logo-use logo-horizontal"><span>横版组合 / PRIMARY LOCKUP</span><div className="horizontal-canvas"><BrandMark /></div><p><b>用途：</b>品牌的完整签名版本，用于片头片尾、主页头图、封面署名、课程文件与合作提案；不拆开改字距，不压缩比例。</p></article>
-            <article className="logo-use logo-mono"><span>单色版本 / MONO</span><div className="mono-canvas"><BrandMark compact /><i>WHITE / NAVY / BLACK</i></div><p><b>用途：</b>当彩色Logo与复杂背景冲突，或用于黑白打印、合同页脚、压印、极小尺寸时使用。深色底用白版，浅色底用海军蓝或黑版。</p></article>
+            <article className="logo-use logo-horizontal"><span>横版组合 / PRIMARY LOCKUP</span><div className="horizontal-canvas"><img src="/assets/xu-horizontal-lockup.png" alt="精力管理徐老师横版组合标志" /></div><p><b>用途：</b>品牌的完整签名版本，用于片头片尾、主页头图、封面署名、课程文件与合作提案；保持原始长宽比，三角形不得压缩或拉伸。</p></article>
+            <article className="logo-use logo-assets"><span>独立图形标 / MARK ASSETS</span><div className="mark-assets"><div className="mark-preview mark-color"><BrandMark compact /><small>彩色图形标 / COLOR</small></div><div className="mark-preview mark-mono"><BrandMark compact /><small>单色图形标 / MONO</small></div></div><p><b>用途：</b>彩色版用于视频角标、动态Logo和数字界面；单色版用于黑白打印、压印、复杂背景及极小尺寸。两版均只保留三角形与顶部焦点。</p></article>
           </div>
         </section>
 
@@ -250,9 +241,10 @@ export default function Home() {
         </section>
 
         <section id="motion" className="panel">
-          <SectionHead no="04" kicker="MOTION LAB" title="概念与数据动画实验室" copy="修正四维模型的文字对齐，并把PPT中的焦虑判断和精力测评数据转化成两个可复用的解释动画。" />
+          <SectionHead no="04" kicker="MOTION LAB" title="概念与数据动画实验室" copy="用同一套深蓝网格、四维色和聚焦橙，把原则、模型、判断路径与数据转化为可复用的解释动画。" />
           <div className="motion-tabs" role="tablist" aria-label="动画案例">
             <button className={motionMode === "dimensions" ? "active" : ""} onClick={() => replayMotion("dimensions")}>四维模型</button>
+            <button className={motionMode === "principles" ? "active" : ""} onClick={() => replayMotion("principles")}>两大原则</button>
             <button className={motionMode === "anxiety" ? "active" : ""} onClick={() => replayMotion("anxiety")}>焦虑判断</button>
             <button className={motionMode === "data" ? "active" : ""} onClick={() => replayMotion("data")}>精力数据</button>
             <button className="motion-replay" onClick={() => replayMotion()}>重新播放 ↻</button>
@@ -264,6 +256,15 @@ export default function Home() {
                 {dimensions.map((item, index) => <div className={`aligned-layer aligned-${item.key.toLowerCase()}`} style={{ "--layer-color": item.color, "--delay": `${index * .38}s` } as React.CSSProperties} key={item.key}><span>{item.key}</span><b>{item.cn}</b><small>{item.role} · {item.en}</small></div>)}
               </div>
               <div className="scene-conclusion"><i />从供应，到方向</div>
+            </div>}
+            {motionMode === "principles" && <div className="principles-scene">
+              <div className="principles-grid" aria-hidden="true" />
+              <div className="principles-brand"><BrandMark compact /></div>
+              <div className="principles-heading"><span>HUMAN ENERGY MANAGEMENT</span><b>精力管理的两大原则</b></div>
+              <div className="principles-list">
+                <article><strong>1</strong><div><small>精力管理的第一原则</small><p>只把精力投入到那些<br/><em>你能改变的事务上</em></p></div></article>
+                <article><strong>2</strong><div><small>精力管理的第二原则</small><p>把精力投入到那些你能施加影响<br/>而可能产生<em>重大改变</em>的事务上</p></div></article>
+              </div>
             </div>}
             {motionMode === "anxiety" && <div className="anxiety-scene">
               <div className="lab-heading"><span>COGNITIVE PATH</span><b>{anxietyFlowCopy.title}</b></div>
@@ -310,10 +311,7 @@ export default function Home() {
         </section>
 
         <section id="content" className="panel section-dark content-panel">
-          <SectionHead no="06" kicker="EDITORIAL SYSTEM" title="账号栏目、标题与封面系统" copy="参考 Big Think 的杂志化知识封面逻辑：一个视觉主角、一句短标题、一个固定品牌角标；不把视频标题完整搬到封面上。" />
-          <div className="topic-grid">
-            {topics.map(([no, title, desc], index) => <article key={no} style={{ "--topic-color": dimensions[index % 4].color } as React.CSSProperties}><span>{no}</span><div><b>{title}</b><p>{desc}</p></div></article>)}
-          </div>
+          <SectionHead no="06" kicker="EDITORIAL SYSTEM" title="标题与封面系统" copy="参考 Big Think 的杂志化知识封面逻辑：一个视觉主角、一句短标题、一个固定品牌角标；不把视频标题完整搬到封面上。" />
           <div className="bigthink-cover-grid">
             <article className="bt-cover bt-portrait">
               <img src="/assets/xu-video-frame.png" alt="人物观点型封面示例" />
@@ -378,15 +376,6 @@ export default function Home() {
             <article><span>02</span><b>视觉必须承担解释任务</b><p>抽象概念进入Concept Card；真实判断回到徐老师；数据进入证据卡。</p></article>
             <article><span>03</span><b>明确证据边界</b><p>使用“研究发现、可能机制、仍有争议、个体差异、需要专业评估”等标签。</p></article>
             <article><span>04</span><b>中英文有主次</b><p>中文是主要传播语言；英文用于术语、章节和核心结论的辅助翻译。</p></article>
-          </div>
-          <div className="deliverables"><b>下一阶段可展开</b><span>动态LOGO</span><span>片头/片尾</span><span>章节页</span><span>7类Concept Card</span><span>横竖字幕包</span><span>封面母版</span></div>
-          <div className="expansion-roadmap">
-            <article><span>01</span><div><b>动态LOGO</b><p>四层能量依次汇聚，顶部形成聚焦点；输出透明背景横竖版。</p></div><small>2—3 SEC</small></article>
-            <article><span>02</span><div><b>片头 / 片尾</b><p>问题快速入场，片尾统一观点回收、账号署名与下一期引导。</p></div><small>3—5 SEC</small></article>
-            <article><span>03</span><div><b>章节页</b><p>真实问题、徐老师的判断、科学机制、职场案例、行动建议。</p></div><small>6 TYPES</small></article>
-            <article><span>04</span><div><b>7类 Concept Card</b><p>定义、机制、对比、误区、证据、职场案例和行动建议。</p></div><small>7 TYPES</small></article>
-            <article><span>05</span><div><b>横竖字幕包</b><p>常规双语、概念强调、人物观点、数据与证据来源五类模板。</p></div><small>16:9 · 9:16</small></article>
-            <article><span>06</span><div><b>封面母版</b><p>横版、竖版与方形三种比例，共用栏目、标题和人物安全区。</p></div><small>3 RATIOS</small></article>
           </div>
         </section>
         <footer><BrandMark compact /><span>精力管理徐老师 · BRAND WORKBENCH</span><small>V1.0 / 2026</small></footer>
