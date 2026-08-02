@@ -247,7 +247,7 @@ export default function Home() {
               <div className="scene-conclusion"><i />从供应，到方向</div>
             </div>}
             {motionMode === "anxiety" && <div className="anxiety-scene">
-              <div className="lab-heading"><span>COGNITIVE PATH</span><b>你的生活中有烦恼吗？</b></div>
+              <div className="lab-heading"><span>COGNITIVE PATH</span><b>烦恼与行动的判断路径</b></div>
               <div className="decision-map full-flow">
                 <div className="flow-node start">你的生活中有烦恼吗？</div>
                 <div className="flow-node answer yes-one">有</div>
@@ -256,7 +256,7 @@ export default function Home() {
                 <div className="flow-node answer no-two">不能</div>
                 <div className="flow-node answer yes-two">能</div>
                 <div className="flow-node end">那你……还担心什么？</div>
-                <i className="flow-line f1"/><i className="flow-line f2"/><i className="flow-line f3"/><i className="flow-line f4"/><i className="flow-line f5"/><i className="flow-line f6"/>
+                <i className="flow-line f1"/><i className="flow-line f2"/><i className="flow-line f3"/><i className="flow-line f4"/><i className="flow-line f5"/><i className="flow-line f6"/><i className="flow-line f7"/><i className="flow-line f8"/>
               </div>
               <div className="anxiety-notes"><p><b>确定性</b>＝死亡</p><p><b>不确定性</b>＝可能性、创造与多姿多彩；焦虑常与它相伴。</p></div>
             </div>}
