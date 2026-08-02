@@ -60,6 +60,53 @@ const contentChapters = [
   ["07", "改变为什么这么难？", "第29—30期", "认知与意愿的边界、环境设计与新习惯"],
 ] as const;
 
+const chapterEpisodes = [
+  [
+    "第1期｜我们说的‘精力’，到底是什么？",
+    "第2期｜精力可以被测量吗？",
+    "第3期｜为什么时间管理不能代替精力管理？",
+  ],
+  [
+    "第4期｜人体的能量从哪里来？",
+    "第5期｜为什么血糖会影响精神状态？",
+    "第6期｜肌肉为什么也是代谢器官？",
+    "第7期｜运动为什么能让大脑状态更好？",
+    "第8期｜肥胖只是‘吃得多、动得少’吗？",
+    "第9期｜我们为什么必须睡觉？",
+    "第10期｜呼吸和饮水会影响疲劳吗？",
+  ],
+  [
+    "第11期｜情绪是怎样产生的？",
+    "第12期｜认知ABC模型如何解释情绪？",
+    "第13期｜为什么大脑更容易注意坏消息？",
+    "第14期｜人的认知可以变得更有弹性吗？",
+    "第15期｜人为什么害怕不确定性？",
+  ],
+  [
+    "第16期｜注意力为什么是有限资源？",
+    "第17期｜大脑真的能‘一心多用’吗？",
+    "第18期｜反复练习怎样改变大脑？",
+    "第19期｜心流是一种什么状态？",
+    "第20期｜发呆为什么可能与创造力有关？",
+  ],
+  [
+    "第21期｜我们为什么愿意为某些事全力以赴？",
+    "第22期｜自我决定论如何解释内驱力？",
+    "第23期｜意义感会影响健康和职业发展吗？",
+    "第24期｜人生使命是发现的，还是建构的？",
+  ],
+  [
+    "第25期｜压力一定有害吗？",
+    "第26期｜急性压力与慢性压力有什么不同？",
+    "第27期｜为什么恢复需要‘间歇’？",
+    "第28期｜冥想、呼吸和午休怎样帮助恢复？",
+  ],
+  [
+    "第29期｜为什么仅有认知和意愿还不够？",
+    "第30期｜怎样用科学方法建立新习惯？",
+  ],
+] as const;
+
 function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <div className={`brand-lockup ${compact ? "compact" : ""}`} aria-label="精力管理徐老师品牌标志">
@@ -100,6 +147,7 @@ export default function Home() {
   const [motionMode, setMotionMode] = useState<"dimensions" | "principles" | "anxiety" | "data">("dimensions");
   const [introKey, setIntroKey] = useState(0);
   const [profileKey, setProfileKey] = useState(0);
+  const [activeChapter, setActiveChapter] = useState(0);
   const introAudio = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -320,16 +368,14 @@ export default function Home() {
             <div className="profile-portrait"><img src="/assets/xu-video-frame.png" alt="徐老师在访谈现场" /><div className="portrait-mask" /><span>RICK XU</span></div>
             <div className="profile-copy">
               <span className="profile-tag">精力管理™的研习、实践和传播者</span>
-              <h3>徐老师 <em>Rick Xu</em></h3>
-              <p className="profile-lead">从外企高管到精力管理，把20年管理实践转化为职场人听得懂、用得上的科学方法。</p>
-              <div className="career-list">
-                {career.map(([company, role], index) => <div style={{ "--career-delay": `${1.4 + index * .36}s` } as React.CSSProperties} key={company}><b>{company}</b><span>{role}</span></div>)}
-              </div>
+              <h3>徐老师<br/><em>Rick Xu</em></h3>
+              <p className="profile-lead">从20年外企高管经历出发，把组织心理、行为科学和真实管理案例，转化成职场人听得懂、用得上的精力管理方法。</p>
               <div className="profile-proof">
                 <div><b>20+</b><span>年企业管理经验</span></div>
                 <div><b>4D</b><span>四维精力体系</span></div>
                 <div><b>Evidence</b><span>研究证据导向</span></div>
               </div>
+              <p className="profile-history">管理经历包括 Cargill Foods、Louis Dreyfus、Accor Services、Intl. SOS、EntMaster 与 MedPharm；曾任中国区高级经理、董事经理、大中国区CEO、BU总经理、董事长及CEO等岗位。</p>
             </div>
           </div>
         </section>
@@ -412,7 +458,13 @@ export default function Home() {
             <div><b>30</b><span>正式选题</span></div><div><b>7</b><span>内容章节</span></div><div><b>4D</b><span>体力 · 情绪 · 脑力 · 精神</span></div><div><b>1</b><span>每期只回答一个主要问题</span></div>
           </div>
           <div className="chapter-grid">
-            {contentChapters.map(([no,title,range,topics], index) => <article style={{ "--chapter-color": dimensions[index % 4].color, "--chapter-delay": `${index * .08}s` } as React.CSSProperties} key={no}><span>{no}</span><div><small>{range}</small><h3>{title}</h3><p>{topics}</p></div></article>)}
+            {contentChapters.map(([no,title,range,topics], index) => <button type="button" className={activeChapter === index ? "active" : ""} aria-pressed={activeChapter === index} onClick={() => setActiveChapter(index)} style={{ "--chapter-color": dimensions[index % 4].color, "--chapter-delay": `${index * .08}s` } as React.CSSProperties} key={no}><span>{no}</span><div><small>{range}</small><h3>{title}</h3><p>{topics}</p><i>查看具体内容 →</i></div></button>)}
+          </div>
+          <div className="chapter-detail" key={activeChapter}>
+            <header><span>CHAPTER {contentChapters[activeChapter][0]}</span><h3>{contentChapters[activeChapter][1]}</h3><p>{contentChapters[activeChapter][3]}</p></header>
+            <div className="episode-list">
+              {chapterEpisodes[activeChapter].map((episode, index) => <article style={{ "--episode-delay": `${index * .06}s` } as React.CSSProperties} key={episode}><span>{String(index + 1).padStart(2,"0")}</span><b>{episode}</b></article>)}
+            </div>
           </div>
           <div className="framework-boundary"><b>发布边界</b><span>区分已知事实、研究发现与可能机制</span><span>相关不等于因果</span><span>提供低风险行动建议</span><span>健康问题提示专业评估</span></div>
         </section>
