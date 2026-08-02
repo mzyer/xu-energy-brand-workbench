@@ -102,7 +102,7 @@ export default function Home() {
         <button className="rail-brand" onClick={() => jump("overview")} aria-label="返回总览">
           <BrandMark compact />
         </button>
-        <div className="rail-title"><b>品牌工作台</b><span>VISUAL SYSTEM 01</span></div>
+        <div className="rail-title"><b>品牌手册</b><span>VISUAL SYSTEM 01</span></div>
         <nav aria-label="工作台目录">
           {navItems.map(([id, no, label]) => (
             <button key={id} className={active === id ? "active" : ""} onClick={() => jump(id)}>
@@ -119,10 +119,15 @@ export default function Home() {
           <div className="hero-top"><span>BRAND WORKBENCH · 2026</span><span>01 / FOUNDATION</span></div>
           <div className="hero-content">
             <div className="hero-mark"><BrandMark /></div>
-            <p className="hero-thesis">解释个人的精力问题，如何被工作方式、管理行为和组织环境共同塑造。</p>
+            <p className="hero-thesis">把精力只投入到那些你能改变的事务上</p>
             <div className="hero-chips"><span>职场问题</span><span>科学机制</span><span>真实案例</span><span>行动建议</span></div>
           </div>
-          <div className="hero-orbit" aria-hidden="true"><i /><i /><i /><i /></div>
+          <div className="hero-orbit" aria-label="四维精力颜色图例">
+            <i><span>情绪 · Emotional</span></i>
+            <i><span>脑力 · Mental</span></i>
+            <i><span>精神 · Purpose</span></i>
+            <i><span>体力 · Physical</span></i>
+          </div>
           <div className="hero-bottom"><b>能量聚焦</b><span>ENERGY IN FOCUS</span></div>
         </section>
 
@@ -143,7 +148,7 @@ export default function Home() {
             </article>
           </div>
           <div className="positioning-row">
-            <article><span>核心定位</span><h3>职场精力的科学解释者</h3><p>不做泛效率技巧，也不做企业培训录像。</p></article>
+            <article><span>核心定位</span><h3><em>赋</em>能员工，<em>提</em>升潜力，<em>卓</em>越绩效</h3><p>帮助员工解决实际职场中遇到的精力问题，同时将精力管理相关内容进行系统性的梳理。</p></article>
             <article><span>主要受众</span><h3>职场人 · 管理者 · 组织</h3><p>同时提供个人方法与管理环境的改善视角。</p></article>
             <article><span>内容公式</span><h3>问题＋判断＋机制＋案例＋行动</h3><p>每条视频只解决一个真实而具体的问题。</p></article>
           </div>
@@ -154,29 +159,32 @@ export default function Home() {
             <article><span>04</span><b>为什么有白色光点</b><p>白点是注意力焦点，也是使命、目标和有效做功的终点；小尺寸版本会减少光晕以保持清晰。</p></article>
           </div>
           <div className="logo-family">
-            <article className="logo-use logo-corner"><span>视频角标</span><div className="corner-canvas"><BrandMark compact /><small>仅使用图形标</small></div><p>透明背景，放置于安全区，横屏宽度约占3%—4%。</p></article>
-            <article className="logo-use logo-avatar"><span>账号头像</span><div className="avatar-canvas"><BrandMark compact /><b>精力管理</b><strong>徐老师</strong><small>HUMAN ENERGY</small></div><p>方形头像强化中文识别，英文只保留辅助信息。</p></article>
-            <article className="logo-use logo-horizontal"><span>横版组合</span><div className="horizontal-canvas"><BrandMark /></div><p>用于片头片尾、封面署名、合作文件和主页背景。</p></article>
-            <article className="logo-use logo-mono"><span>单色版本</span><div className="mono-canvas"><BrandMark compact /><i>WHITE / NAVY / BLACK</i></div><p>适配浅色、深色、打印和小尺寸使用环境。</p></article>
+            <article className="logo-use logo-corner"><span>视频角标 / CORNER MARK</span><div className="corner-canvas"><BrandMark compact /><small>仅使用图形标</small></div><p><b>用途：</b>长期固定在视频左上角，建立频道识别。使用透明背景，横屏宽度约占3%—4%，与画面边缘保持至少48px安全距离，透明度建议85%—92%。</p></article>
+            <article className="logo-use logo-avatar"><span>账号头像 / AVATAR</span><div className="avatar-canvas"><BrandMark compact /><b>精力管理徐老师</b><small>HUMAN ENERGY MANAGEMENT</small></div><p><b>用途：</b>用于视频号、公众号、抖音、小红书等账号头像。中文名称保持一行，英文写全；缩小到40px时仍优先保证图形和中文可辨识。</p></article>
+            <article className="logo-use logo-horizontal"><span>横版组合 / PRIMARY LOCKUP</span><div className="horizontal-canvas"><BrandMark /></div><p><b>用途：</b>品牌的完整签名版本，用于片头片尾、主页头图、封面署名、课程文件与合作提案；不拆开改字距，不压缩比例。</p></article>
+            <article className="logo-use logo-mono"><span>单色版本 / MONO</span><div className="mono-canvas"><BrandMark compact /><i>WHITE / NAVY / BLACK</i></div><p><b>用途：</b>当彩色Logo与复杂背景冲突，或用于黑白打印、合同页脚、压印、极小尺寸时使用。深色底用白版，浅色底用海军蓝或黑版。</p></article>
           </div>
         </section>
 
         <section id="visual" className="panel warm-panel">
           <SectionHead no="02" kicker="VISUAL LANGUAGE" title="品牌色彩与字体系统" copy="主色建立专业与温度；四维颜色只承担信息分类，是本工作台基于PPT模型建立的视觉编码，并非徐老师既有官方配色。" />
-          <div className="palette-grid">
+          <div className="palette-grid palette-brand">
             <article className="swatch swatch-large navy"><span>PRIMARY</span><b>深海军蓝</b><code>#102A43</code></article>
             <article className="swatch swatch-large ivory"><span>CANVAS</span><b>暖象牙白</b><code>#F4F0E7</code></article>
             <article className="swatch orange"><span>FOCUS</span><b>聚焦橙</b><code>#EF6A3A</code></article>
             <article className="swatch mist"><span>SUPPORT</span><b>雾灰蓝</b><code>#D8E4E8</code></article>
-            {dimensions.map((item) => <article className="swatch dimension-swatch" style={{ "--swatch": item.color } as React.CSSProperties} key={item.key}><span>{item.en.toUpperCase()}</span><b>{item.cn} · {item.role}</b><code>{item.color}</code></article>)}
+          </div>
+          <div className="dimension-palette" aria-label="四维精力功能色">
+            {dimensions.map((item) => <article className="dimension-color" style={{ "--swatch": item.color } as React.CSSProperties} key={item.key}><span>{item.en.toUpperCase()}</span><b>{item.cn} · {item.role}</b><p>{item.note}</p><code>{item.color}</code></article>)}
           </div>
           <div className="type-specimen">
             <div className="type-main">
-              <span>标题 / DISPLAY</span>
+              <span>字体层级与关键词强调示例 / TYPE HIERARCHY</span>
               <h3>你缺的可能不是时间，<em>而是精力。</em></h3>
               <p>当我们谈“精力”的时候，谈的是驱动生命活动并对外做功的广义能量。</p>
             </div>
             <div className="type-scale">
+              <p className="type-explain">展示封面、章节页和Concept Card的字号层级，不是视频正文模板；橙色只强调一个核心词。</p>
               <div><span>H1 · 52/1.08</span><b>真实问题</b></div>
               <div><span>H2 · 30/1.2</span><b>科学机制</b></div>
               <div><span>BODY · 16/1.8</span><b>PingFang SC / 思源黑体</b></div>
@@ -214,11 +222,11 @@ export default function Home() {
               <div className="safe-note"><b>字幕安全区</b><p>中文最多两行；英文约为中文字号的50%；重点词只强调1—2处。</p></div>
             </div>
           </div>
-          <div className="template-reuse">
-            <article><code>[SUB]</code><b>常规字幕</b><span>覆盖约70%口播</span><p>中文最多两行，英文为中文字号的45%—55%。</p></article>
-            <article><code>[CONCEPT]</code><b>概念强调</b><span>每期2—4次</span><p>用于定义、机制与关键判断；单卡停留3—5秒。</p></article>
-            <article><code>[RICK]</code><b>人物观点</b><span>每期1—2次</span><p>使用脱离上下文也能成立的徐老师原话，沉淀个人记忆点。</p></article>
-            <article><code>[DATA]</code><b>证据卡</b><span>有数据时使用</span><p>显示研究类型、样本、年份、相关或因果及适用边界。</p></article>
+          <div className="packaging-rules">
+            <article><code>01 · 字体与版权</code><b>只用可商用或开源字体</b><p>中文建议思源黑体 / Noto Sans SC，英文建议 Inter；避免把系统字体当作跨平台交付字体。正式导出前统一嵌入或转曲。</p></article>
+            <article><code>02 · 字号规则</code><b>中文为主，英文辅助</b><p>1080P横屏：中文字幕52—64px，英文26—32px；概念卡主标题64—86px。中文最多两行，英文控制在中文字号的45%—55%。</p></article>
+            <article><code>03 · 人物安全区</code><b>包装不遮挡面部与手势</b><p>先识别人脸和主要动作区域；角标固定左上，栏目标签右上。人物前景复杂时，Concept Card移到空侧，不从人物身体中央穿过。</p></article>
+            <article><code>04 · 字幕安全区</code><b>字幕与平台UI保持距离</b><p>横屏字幕底边距画面6%—9%，竖屏底边距12%—18%；避开人物嘴部、桌面信息和平台按钮。重点词每屏最多强调1—2处。</p></article>
           </div>
         </section>
 
@@ -240,14 +248,17 @@ export default function Home() {
             </div>}
             {motionMode === "anxiety" && <div className="anxiety-scene">
               <div className="lab-heading"><span>COGNITIVE PATH</span><b>你的生活中有烦恼吗？</b></div>
-              <div className="decision-map">
-                <div className="decision root">有烦恼</div><i className="decision-line line-a" />
-                <div className="decision question">你能解决吗？</div>
-                <i className="decision-line line-b" /><i className="decision-line line-c" />
-                <div className="decision action"><small>能</small><b>去行动</b></div>
-                <div className="decision accept"><small>不能</small><b>接受边界</b></div>
+              <div className="decision-map full-flow">
+                <div className="flow-node start">你的生活中有烦恼吗？</div>
+                <div className="flow-node answer yes-one">有</div>
+                <div className="flow-node answer no-one">没有</div>
+                <div className="flow-node solve">你能解决这些烦恼吗？</div>
+                <div className="flow-node answer no-two">不能</div>
+                <div className="flow-node answer yes-two">能</div>
+                <div className="flow-node end">那你……还担心什么？</div>
+                <i className="flow-line f1"/><i className="flow-line f2"/><i className="flow-line f3"/><i className="flow-line f4"/><i className="flow-line f5"/><i className="flow-line f6"/>
               </div>
-              <p className="anxiety-takeaway">不确定性带来焦虑，也意味着可能性、创造与选择。</p>
+              <div className="anxiety-notes"><p><b>确定性</b>＝死亡</p><p><b>不确定性</b>＝可能性、创造与多姿多彩；焦虑常与它相伴。</p></div>
             </div>}
             {motionMode === "data" && <div className="data-scene">
               <div className="lab-heading"><span>ENERGY ASSESSMENT · N=3655</span><b>精力测评总分分布</b></div>
@@ -256,6 +267,7 @@ export default function Home() {
                 <div className="bar-chart">{[.2,2,8.9,18.7,23.7,21.6,14.2,7.3,2.6,.8].map((value,index)=><div className="bar-slot" key={index}><span>{value}%</span><i style={{ "--bar": `${value/25*100}%`, "--delay": `${index*.09}s` } as React.CSSProperties}/><small>{index+1}</small></div>)}</div>
               </div>
               <div className="data-source">数据来源：徐老师课程PPT所示，2020年7月至2024年12月可得数据；正式发布前复核口径。</div>
+              <div className="alpha-delivery"><b>可直接进入剪辑流</b><span>交付透明背景 Alpha WebM ＋ ProRes 4444 MOV；柱形、数字、标题和结论可分别开关，直接叠加在实拍画面上。</span></div>
             </div>}
           </div>
         </section>
