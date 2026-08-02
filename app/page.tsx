@@ -12,6 +12,7 @@ const navItems = [
   ["content", "06", "栏目与封面"],
   ["intro", "07", "片头片尾"],
   ["rules", "08", "制作规范"],
+  ["framework", "09", "内容框架"],
 ] as const;
 
 const dimensions = [
@@ -39,6 +40,25 @@ const coverCopy = {
   concept: { type: "概念隐喻型 · ENERGY", line1: "精力", line2: "不是意志力", english: "ENERGY ≠ WILLPOWER" },
   mechanism: { type: "体力 · 恢复", line1: "休息了", line2: "为什么还没恢复？", english: "RECOVERY" },
 };
+
+const career = [
+  ["Cargill Foods", "中国区高级经理"],
+  ["Louis Dreyfus", "中国区董事经理"],
+  ["Accor Services", "大中国区 CEO"],
+  ["Intl. SOS", "大中国区 BU 总经理"],
+  ["EntMaster", "董事长、CEO"],
+  ["MedPharm", "CEO"],
+] as const;
+
+const contentChapters = [
+  ["01", "精力是什么？", "第1—3期", "概念定义、测量方法、精力与时间管理"],
+  ["02", "体力与人体供能", "第4—10期", "代谢、血糖、肌肉、运动、肥胖、睡眠、呼吸与饮水"],
+  ["03", "情绪与认知", "第11—15期", "情绪机制、认知ABC、消极偏见、认知弹性与不确定性"],
+  ["04", "注意力与大脑能效", "第16—20期", "注意力、多任务、学习、心流、走神与创造力"],
+  ["05", "动机、使命与意义感", "第21—24期", "动机、自我决定论、意义感与使命建构"],
+  ["06", "压力、恢复与韧性", "第25—28期", "急慢性压力、间歇、恢复方法与韧性成长"],
+  ["07", "改变为什么这么难？", "第29—30期", "认知与意愿的边界、环境设计与新习惯"],
+] as const;
 
 function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
@@ -79,6 +99,7 @@ export default function Home() {
   const [motionKey, setMotionKey] = useState(0);
   const [motionMode, setMotionMode] = useState<"dimensions" | "principles" | "anxiety" | "data">("dimensions");
   const [introKey, setIntroKey] = useState(0);
+  const [profileKey, setProfileKey] = useState(0);
   const introAudio = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -293,19 +314,22 @@ export default function Home() {
         </section>
 
         <section id="profile" className="panel profile-panel">
-          <SectionHead no="05" kicker="EXPERT PROFILE" title="徐老师人物介绍" copy="介绍不堆砌头衔，而是回答：为什么由徐老师来讲这件事。" />
-          <div className="profile-card">
+          <SectionHead no="05" kicker="EXPERT PROFILE" title="徐老师人物介绍动效" copy="依据原始履历页补全六段管理经历，改造成可插入视频、可重播的约7秒人物介绍动画。" />
+          <div className="profile-toolbar"><span>16:9 · 约7秒 · 姓名 → 经历 → 定位 → 证据标签</span><button onClick={() => setProfileKey((key) => key + 1)}>重新播放 ↻</button></div>
+          <div className="profile-card profile-motion" key={profileKey}>
             <div className="profile-portrait"><img src="/assets/xu-video-frame.png" alt="徐老师在访谈现场" /><div className="portrait-mask" /><span>RICK XU</span></div>
             <div className="profile-copy">
               <span className="profile-tag">精力管理™的研习、实践和传播者</span>
-              <h3>徐老师<br/><em>Rick Xu</em></h3>
-              <p className="profile-lead">从20年外企高管经历出发，把组织心理、行为科学和真实管理案例，转化成职场人听得懂、用得上的精力管理方法。</p>
+              <h3>徐老师 <em>Rick Xu</em></h3>
+              <p className="profile-lead">从外企高管到精力管理，把20年管理实践转化为职场人听得懂、用得上的科学方法。</p>
+              <div className="career-list">
+                {career.map(([company, role], index) => <div style={{ "--career-delay": `${1.4 + index * .36}s` } as React.CSSProperties} key={company}><b>{company}</b><span>{role}</span></div>)}
+              </div>
               <div className="profile-proof">
                 <div><b>20+</b><span>年企业管理经验</span></div>
                 <div><b>4D</b><span>四维精力体系</span></div>
                 <div><b>Evidence</b><span>研究证据导向</span></div>
               </div>
-              <p className="profile-history">曾任多家跨国及专业服务企业中国区管理岗位；长期围绕精力、健康、绩效、情绪、注意力和意义感开展研究、课程与实践。</p>
             </div>
           </div>
         </section>
@@ -377,6 +401,20 @@ export default function Home() {
             <article><span>03</span><b>明确证据边界</b><p>使用“研究发现、可能机制、仍有争议、个体差异、需要专业评估”等标签。</p></article>
             <article><span>04</span><b>中英文有主次</b><p>中文是主要传播语言；英文用于术语、章节和核心结论的辅助翻译。</p></article>
           </div>
+        </section>
+        <section id="framework" className="panel framework-panel section-dark">
+          <SectionHead no="09" kicker="CONTENT ARCHITECTURE" title="精力管理科普视频内容框架" copy="依据《精力管理科普视频提纲-正式版rev》整理：先用统一结构保证每期可信、易懂、可执行，再以七个章节铺开30期内容。" />
+          <div className="episode-formula">
+            <span>每期标准结构</span>
+            <ol><li>现象或问题</li><li>概念定义</li><li>作用机制</li><li>研究证据</li><li>常见误区</li><li>实际应用</li><li>一句话总结</li></ol>
+          </div>
+          <div className="framework-summary">
+            <div><b>30</b><span>正式选题</span></div><div><b>7</b><span>内容章节</span></div><div><b>4D</b><span>体力 · 情绪 · 脑力 · 精神</span></div><div><b>1</b><span>每期只回答一个主要问题</span></div>
+          </div>
+          <div className="chapter-grid">
+            {contentChapters.map(([no,title,range,topics], index) => <article style={{ "--chapter-color": dimensions[index % 4].color, "--chapter-delay": `${index * .08}s` } as React.CSSProperties} key={no}><span>{no}</span><div><small>{range}</small><h3>{title}</h3><p>{topics}</p></div></article>)}
+          </div>
+          <div className="framework-boundary"><b>发布边界</b><span>区分已知事实、研究发现与可能机制</span><span>相关不等于因果</span><span>提供低风险行动建议</span><span>健康问题提示专业评估</span></div>
         </section>
         <footer><BrandMark compact /><span>精力管理徐老师 · BRAND WORKBENCH</span><small>V1.0 / 2026</small></footer>
       </div>
