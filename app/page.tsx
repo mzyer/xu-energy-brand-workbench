@@ -13,6 +13,16 @@ const navItems = [
   ["intro", "07", "片头片尾"],
   ["rules", "08", "制作规范"],
   ["framework", "09", "内容框架"],
+  ["templates", "10", "视频模板库"],
+] as const;
+
+const videoTemplates = [
+  { id: "chapter", group: "基础组件", name: "章节标题卡", badge: "每期必用", desc: "用于章节切换，建立长视频结构感。", kicker: "CHAPTER 02 · PHYSICAL", title: "体力：一切精力的基础", subtitle: "身体如何产生、储备与恢复能量" },
+  { id: "progress", group: "基础组件", name: "视频进度条", badge: "每期必用", desc: "让观众随时知道当前章节和剩余结构。", kicker: "EP. 08 · HUMAN ENERGY", title: "精力管理的四个维度", subtitle: "体力  ·  情绪  ·  脑力  ·  精神" },
+  { id: "concept", group: "知识解释", name: "概念定义卡", badge: "Concept Card", desc: "用于定义、机制和重要判断，单卡停留3—5秒。", kicker: "CONCEPT · 概念定义", title: "精力不是意志力", subtitle: "它是驱动生命活动并对外做功的广义能量" },
+  { id: "quote", group: "人物观点", name: "徐老师观点卡", badge: "人物记忆点", desc: "沉淀可脱离上下文独立传播的徐老师原话。", kicker: "RICK XU · 徐老师", title: "把精力留给能改变的事", subtitle: "Focus your energy on what you can change." },
+  { id: "evidence", group: "证据表达", name: "研究证据卡", badge: "Evidence", desc: "把样本、年份、相关关系和证据边界放在同一画面。", kicker: "ENERGY ASSESSMENT · N=3655", title: "高分人群往往更健康、更专注", subtitle: "相关关系不等于对每个个体的因果承诺" },
+  { id: "takeaway", group: "片尾总结", name: "行动总结卡", badge: "Takeaway", desc: "章节或片尾收束3条以内的行动建议。", kicker: "TAKEAWAY · 今日行动", title: "先判断，再投入精力", subtitle: "能改变：行动｜可影响：选择投入｜不可控：接受边界" },
 ] as const;
 
 const dimensions = [
@@ -148,6 +158,12 @@ export default function Home() {
   const [introKey, setIntroKey] = useState(0);
   const [profileKey, setProfileKey] = useState(0);
   const [activeChapter, setActiveChapter] = useState(0);
+  const [templateQuery, setTemplateQuery] = useState("");
+  const [activeTemplate, setActiveTemplate] = useState(0);
+  const [templateTitle, setTemplateTitle] = useState(videoTemplates[0].title);
+  const [templateSubtitle, setTemplateSubtitle] = useState(videoTemplates[0].subtitle);
+  const [templateAccent, setTemplateAccent] = useState("#EF6A3A");
+  const [templateRatio, setTemplateRatio] = useState<"wide" | "vertical">("wide");
   const introAudio = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
@@ -173,6 +189,11 @@ export default function Home() {
       introAudio.current.currentTime = 0;
       void introAudio.current.play();
     }
+  };
+  const chooseTemplate = (index: number) => {
+    setActiveTemplate(index);
+    setTemplateTitle(videoTemplates[index].title);
+    setTemplateSubtitle(videoTemplates[index].subtitle);
   };
 
   return (
@@ -467,6 +488,43 @@ export default function Home() {
             </div>
           </div>
           <div className="framework-boundary"><b>发布边界</b><span>区分已知事实、研究发现与可能机制</span><span>相关不等于因果</span><span>提供低风险行动建议</span><span>健康问题提示专业评估</span></div>
+        </section>
+        <section id="templates" className="panel template-library-panel">
+          <SectionHead no="10" kicker="VIDEO TEMPLATE LIBRARY" title="徐老师视频模板库" copy="参考 YUAN 轻量模板库的选择与编辑逻辑，转化为徐老师频道专属组件。选择模板后可直接修改文字、强调色和横竖比例，右侧同步预览。" />
+          <div className="template-library-tools">
+            <div><b>频道固定模板</b><span>6种基础组件 · 保持同一品牌调性</span></div>
+            <label><span>搜索模板</span><input value={templateQuery} onChange={(event) => setTemplateQuery(event.target.value)} placeholder="章节 / 观点 / 数据 / 总结" /></label>
+          </div>
+          <div className="template-library-grid">
+            {videoTemplates.map((template, index) => {
+              const matched = `${template.group}${template.name}${template.desc}`.toLowerCase().includes(templateQuery.toLowerCase());
+              if (!matched) return null;
+              return <button type="button" className={`template-choice ${activeTemplate === index ? "active" : ""}`} onClick={() => chooseTemplate(index)} key={template.id}>
+                <div className={`template-thumb thumb-${template.id}`}><span>{template.kicker}</span><b>{template.title}</b><i style={{ background: templateAccent }} /></div>
+                <div className="template-choice-copy"><span>{template.group}</span><h3>{template.name}</h3><p>{template.desc}</p><small>{template.badge}</small></div>
+              </button>;
+            })}
+          </div>
+          <div className="template-editor" id="template-editor">
+            <div className="template-form">
+              <span className="card-label">LIVE EDITOR · 文字可直接修改</span>
+              <h3>{videoTemplates[activeTemplate].name}</h3>
+              <label><span>主标题</span><textarea value={templateTitle} onChange={(event) => setTemplateTitle(event.target.value)} rows={2} /></label>
+              <label><span>辅助说明 / 英文</span><textarea value={templateSubtitle} onChange={(event) => setTemplateSubtitle(event.target.value)} rows={3} /></label>
+              <div className="template-setting"><span>画面比例</span><button className={templateRatio === "wide" ? "active" : ""} onClick={() => setTemplateRatio("wide")}>16:9 横屏</button><button className={templateRatio === "vertical" ? "active" : ""} onClick={() => setTemplateRatio("vertical")}>9:16 竖屏</button></div>
+              <div className="template-setting"><span>强调颜色</span>{["#EF6A3A", "#3E9B73", "#3F7FC4", "#76589C"].map((color) => <button className={`template-color ${templateAccent === color ? "active" : ""}`} aria-label={`选择颜色 ${color}`} style={{ background: color }} onClick={() => setTemplateAccent(color)} key={color} />)}</div>
+              <div className="template-rules"><b>统一规则</b><p>中文主标题最多两行；强调色只用于一个关键词或一条结构线；横屏保留6%安全边距，竖屏保留12%底部平台安全区。</p></div>
+            </div>
+            <div className="template-stage-shell">
+              <div className={`template-stage ${templateRatio}`} style={{ "--template-accent": templateAccent } as React.CSSProperties}>
+                <div className="template-stage-grid" />
+                <div className="template-stage-brand"><BrandMark compact /><span>精力管理徐老师</span></div>
+                <div className="template-stage-copy"><span>{videoTemplates[activeTemplate].kicker}</span><h3>{templateTitle}</h3><p>{templateSubtitle}</p></div>
+                <div className="template-stage-index"><b>{String(activeTemplate + 1).padStart(2,"0")}</b><span>HUMAN ENERGY MANAGEMENT</span></div>
+              </div>
+              <p>实时预览 · 编辑内容仅保存在当前浏览器会话，不会改动前面品牌手册。</p>
+            </div>
+          </div>
         </section>
         <footer><BrandMark compact /><span>精力管理徐老师 · BRAND WORKBENCH</span><small>V1.0 / 2026</small></footer>
       </div>
